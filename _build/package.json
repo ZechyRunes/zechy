@@ -1,0 +1,1 @@
+{"name":"zechy-build","private":true,"type":"module","dependencies":{"@bitcoinerlab/secp256k1":"^2.0.0","@noble/curves":"^2.5.2","@noble/hashes":"^2.5.1","@scure/base":"^2.5.1","@scure/btc-signer":"^2.5.0","bitcoinjs-lib":"^7.0.5","esbuild":"^0.28.2","opentype.js":"^2.0.2","puppeteer-core":"^26.3.0","qr":"^0.7.2","three":"^0.188.0"}}

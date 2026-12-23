@@ -1,0 +1,4 @@
+node_modules/
+*.dev.json
+*.dev.json.tmp
+.env
