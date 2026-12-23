@@ -1,7 +1,7 @@
 @font-face{font-family:Glyphic;src:url(/fonts/glyphic.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Hanken;src:url(/fonts/hanken.woff2) format('woff2');font-weight:300 700;font-display:swap}
 @font-face{font-family:Runic;src:url(/fonts/runic.woff2) format('woff2');font-display:block}
-@font-face{font-family:ZRune;src:url(/fonts/zrune.otf) format('opentype');font-display:block;unicode-range:U+16CE}
+@font-face{font-family:ZRune;src:url(/fonts/zrune.otf) format('opentype');font-display:block;unicode-range:U+16CE,U+16EA}
 :root{color-scheme:dark;--fog:#0e1314;--page:#0e1314;--ink:#e6ecea;--soft:#9fadac;--line:#e6ecea26;--gold:#dfa032;--inlay:#dfa032;--good:#8fd0a9;--bad:#ff9f86;--slab:#1c2527;--slab2:#11181a;--onslab:#e7ecea;--onsoft:#a3b0af;--wide:1160px;--pad:clamp(18px,4vw,48px);--cut:polygon(0 0,calc(100% - 13px) 0,100% 50%,calc(100% - 13px) 100%,0 100%)}
 *{box-sizing:border-box}html{background:var(--fog);color:var(--ink);font:400 17px/1.55 Hanken,system-ui,sans-serif;-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;display:flex;flex-direction:column;isolation:isolate}
 h1,h2,h3{font-family:Glyphic,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.012em}h2{font-size:clamp(27px,3.4vw,38px)}h3{font-size:22px;line-height:1.25}p{margin:0;text-wrap:pretty}

@@ -85,7 +85,7 @@ export function paint(ctx, name, scratch) {
 
 export async function createScene(canvas) {
   const gl = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }), scene = new Scene(), cam = new PerspectiveCamera(30, 1, 0.1, 160), still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 760; gl.setClearColor(FOG); gl.outputColorSpace = 'srgb-linear';
-  await document.fonts.load('60px ZRune, Runic', 'ᛎᚨᛒ').catch(() => {});
+  await document.fonts.load('60px ZRune, Runic', 'ᛎᛪᚨᛒ').catch(() => {});
   const sky = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: { ...COMMON, uYaw: { value: 0 }, uAsp: { value: 1 }, uHor: { value: 0.5 }, uMoon: { value: new Vector2() } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,1.,1.);}',
     fragmentShader: `precision highp float;varying vec2 u;uniform vec3 uFog;uniform float uTime,uYaw,uAsp,uHor;uniform vec2 uMoon;${NOISE}
     void main(){vec2 q=vec2((u.x-.5)*uAsp,u.y-uHor);float x=q.x+uYaw;vec3 c=mix(uFog,vec3(.022,.036,.052),smoothstep(0.,.62,q.y));float cl=fbm(vec3(x*2.2+uTime*.008,q.y*5.,uTime*.012));float cv=smoothstep(.4,.75,cl);vec2 sg=vec2(x,q.y)*46.,si=floor(sg);vec2 sr=texture2D(uNoise,(si+.5)/256.).rg;float sd=length(fract(sg)-.25-sr*.5);c+=vec3(.75,.85,.95)*step(.86,sr.x)*smoothstep(.07,.0,sd)*(.35+.65*sr.y)*(.8+.2*sin(uTime*(.6+sr.y*2.)+sr.x*90.))*(1.-cv)*smoothstep(.12,.4,q.y);c=mix(c,vec3(.135,.17,.19),cv*.6*smoothstep(-.02,.3,q.y));
@@ -114,7 +114,7 @@ export async function createScene(canvas) {
   let mode = 'off', want = { x: 0, y: 0, z: 0 }, pos = new Vector3(0, -0.5, 13), look = new Vector3(0, 0.1, 0), pt = [0, 0], cur = [0, 0], onLabels = null, ready = false, t0 = 0, raf = 0, slow = 0, dpr = Math.min(devicePixelRatio || 1, 1.75);
   const SHOT = { home: () => (cam.aspect < 0.8 ? { p: [0, -1.1, 17.5], l: [0, -1.25, 0] } : { p: [0, -1.1, 14.6], l: [0, -0.2, 0] }), side: () => ({ p: [-0.7, -0.5, 13.2], l: [cam.aspect < 1 ? 0 : -0.1, 0.05, 0] }) };
   function size() { const r = canvas.getBoundingClientRect(); if (!r.width || !r.height) return; gl.setPixelRatio(dpr); gl.setSize(r.width, r.height, false); cam.aspect = r.width / r.height; cam.fov = cam.aspect < 0.8 ? 36 : 30; cam.updateProjectionMatrix(); sky.material.uniforms.uAsp.value = cam.aspect; place(); }
-  function place() { const a = cam.aspect; if (mode === 'side') sky.material.uniforms.uMoon.value.set(a * 0.37, 0.33); else sky.material.uniforms.uMoon.value.set(-0.416 * Math.min(a, 1.6), 0.3); }
+  function place() { const a = cam.aspect; if (mode === 'side') sky.material.uniforms.uMoon.value.set(a * 0.37, 0.33); else sky.material.uniforms.uMoon.value.set(a > 1.2 ? -0.17 * Math.min(a, 2) : -0.416 * a, 0.33); }
   function frame(now) {
     raf = 0; if (mode === 'off' || !ready || document.hidden) return; const dt = Math.min(0.05, (now - t0) / 1000 || 0.016), raw = now - t0; t0 = now; COMMON.uTime.value = still ? 3 : now / 1000;
     if (raw > 34 && raw < 400) slow++; else slow = Math.max(0, slow - 1); if (slow > 50 && dpr > 0.6) { dpr = Math.max(0.6, dpr * 0.75); slow = 0; size(); } // drop resolution on slow machines
