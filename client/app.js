@@ -15,7 +15,7 @@ let leave = null, token = 0;
 async function go() {
   const path = location.pathname, my = ++token, view = path.startsWith('/rune/') ? V.rune : ROUTES[path] || V.missing; leave?.(); leave = null; $('#top').classList.remove('open'); $$('#top nav a').forEach((a) => (a.getAttribute('href') === path ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
   const off = [], ctx = { state, q: new URLSearchParams(location.search), key: decodeURIComponent(path.slice(6)), alive: () => my === token, off: (f) => off.push(f), every: (ms, f) => { const t = setInterval(() => !document.hidden && f(), ms); off.push(() => clearInterval(t)); }, go: nav, title: (t) => { document.title = t + ' · ZECHY'; } }; leave = () => off.forEach((f) => f());
-  const sc = view.scene || 'off'; document.body.dataset.scene = sc; state.scene?.mode(sc); main.innerHTML = view.html(ctx); if (view.title) ctx.title(view.title); else if (path === '/') document.title = 'ZECHY: carve your name into Bitcoin'; await view.mount?.(main, ctx);
+  const sc = view.scene || 'off'; document.body.dataset.scene = sc; state.scene?.mode(sc); main.innerHTML = view.html(ctx); if (view.title) ctx.title(view.title); else if (path === '/') document.title = 'ZECHY: turn your ZEC into Runes'; await view.mount?.(main, ctx);
 }
 export function nav(to, replace) { history[replace ? 'replaceState' : 'pushState']({}, '', to); scrollTo(0, 0); go(); main.focus({ preventScroll: true }); }
 addEventListener('popstate', go);

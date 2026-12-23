@@ -2,7 +2,7 @@
 
 [zechyrunes.xyz](https://zechyrunes.xyz) · [X @ZechyRunes](https://x.com/ZechyRunes)
 
-Launch, mint, swap and follow Runes on Bitcoin. Pay from any wallet, or arrive with ZEC or SOL.
+Turn your ZEC into Runes. ZECHY is a Runes launchpad for Zcash holders: bridge ZEC in, then launch, mint, swap and follow Runes on Bitcoin. SOL and any BTC wallet work too.
 
 - **Launch.** Your browser makes a one-time key, shows one payment address, then signs the etching itself. The node holds the finished transaction and sends it after six blocks. It cannot change the name, the supply or who gets paid.
 - **Mint.** One payment covers up to 20 mints, all signed in the browser.
